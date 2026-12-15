@@ -18,7 +18,7 @@ Fora do claude.ai, a página abre normalmente no navegador, mas não salva dados
 
 ## Premissas
 
-- Taxa CDI fixa em 13,65% a.a. (constante `CDI_ANNUAL_RATE` em `index.html`).
+- Taxa CDI inicial de 13,65% a.a., editável no próprio painel (botão CDI no topo) e salva na conta.
 - Poupança estimada em 6,17% a.a.
 - Valores são estimativas e não substituem o extrato da instituição financeira.
 

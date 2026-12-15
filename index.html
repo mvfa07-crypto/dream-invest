@@ -2807,6 +2807,55 @@ window.claudeReady = (async function(){
   return false;
 })();
 </script>
+<style id="ux-style">
+.di-hidden,.view-tabs{display:none!important}
+.market-ticker-wrap{display:flex;align-items:center}
+.cdi-pill{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 14px;border-radius:9px;background:#121921;border:1px solid var(--border-subtle);color:var(--text-primary);font:500 .85rem var(--font-ui);cursor:pointer;white-space:nowrap}
+.cdi-pill:hover{border-color:var(--border-highlight);background:#18212b}
+.cdi-pill .t-name{color:var(--text-muted)}
+.cdi-pill .t-val{font-weight:650;color:var(--light-green-bright)}
+.cdi-pill .cdi-month{color:var(--text-secondary)}
+.cdi-pill i{font-size:.75rem;color:var(--text-muted)}
+.btn-labeled{width:auto!important;padding:0 14px!important;gap:8px;font:500 .85rem var(--font-ui)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.page-title .mono-val{font:inherit;color:var(--light-green-bright)}
+.page-subtitle b{color:var(--text-primary);font-weight:600}
+.onboarding{background:var(--bg-card);border:1px solid var(--border-light-green);border-radius:12px;padding:22px 24px;margin-bottom:24px}
+.onboarding[hidden]{display:none}
+.ob-head h2{font:700 1.15rem 'Inter Tight','Inter',sans-serif;margin-bottom:4px}
+.ob-head p{color:var(--text-secondary);font-size:.92rem;max-width:62ch}
+.ob-steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.ob-step{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--border-subtle);border-radius:10px;background:#0f151c}
+.ob-step>div{flex:1;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.ob-step>div span{color:var(--text-muted);font-size:.82rem}
+.ob-num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--light-green-primary);color:#fff}
+.ob-step .btn-primary{flex:none;padding:10px 14px;font-size:.85rem}
+.onboarding:not(.step2) .ob-2{opacity:.5}
+.onboarding:not(.step2) .ob-2 .btn-primary{pointer-events:none;opacity:.6}
+.onboarding.step2 .ob-1{opacity:.55}
+.onboarding.step2 .ob-1 .ob-num{background:#1d2834;color:var(--light-green-bright)}
+.onboarding.step2 .ob-1 .btn-primary{display:none}
+.di-dialog{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,8,12,.72)}
+.di-box{width:100%;max-width:440px;background:#10161d;border:1px solid var(--border-highlight);border-radius:14px;padding:22px;box-shadow:0 24px 48px rgba(0,0,0,.5);color:var(--text-primary)}
+.di-box h3{font:700 1.1rem 'Inter Tight','Inter',sans-serif;margin-bottom:4px}
+.di-box>p{color:var(--text-secondary);font-size:.88rem;margin-bottom:16px}
+.di-list{display:flex;flex-direction:column;gap:8px}
+.di-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--border-subtle);background:#121921;color:var(--text-primary);font:500 .9rem var(--font-ui);cursor:pointer;min-height:44px}
+.di-opt:hover{border-color:var(--border-highlight);background:#18212b}
+.di-opt i{width:18px;color:var(--text-secondary)}
+.di-opt small{display:block;color:var(--text-muted);font-size:.78rem;font-weight:400}
+.di-danger{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-subtle)}
+.di-danger .di-opt{border-color:rgba(244,63,94,.35);color:#fb7185}
+.di-danger .di-opt i{color:#fb7185}
+.di-row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.di-row button{min-height:42px;padding:0 18px;border-radius:9px;font:600 .88rem var(--font-ui);cursor:pointer;border:1px solid var(--border-subtle);background:#121921;color:var(--text-primary)}
+.di-row .ok{background:var(--light-green-primary);border-color:var(--light-green-primary);color:#fff}
+.di-field{display:flex;align-items:center;gap:8px;margin-top:6px}
+.di-field input{flex:1;min-height:44px;font:600 16px var(--font-ui);padding:0 12px;border-radius:9px;border:1px solid var(--border-highlight);background:#0d1218;color:var(--text-primary)}
+.di-hint{color:var(--text-muted);font-size:.8rem;margin-top:8px}
+@media(max-width:900px){.btn-labeled span{display:none}.btn-labeled{width:42px!important;padding:0!important}.cdi-pill .cdi-month{display:none}.ob-steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ob-step{flex-wrap:wrap}.ob-step .btn-primary{width:100%;justify-content:center}}
+</style>
 </head>
 <body>
     <!-- ========================= APP SCREEN ========================= -->
@@ -2835,35 +2884,41 @@ window.claudeReady = (async function(){
             </div>
 
             <nav class="sidebar-nav">
-                <div class="nav-group-label">Gestão</div>
+                <div class="nav-group-label">Investimentos</div>
                 <a href="#" class="nav-item active">
                     <i class="fa-solid fa-layer-group"></i>
-                    <span>Visão Geral</span>
+                    <span>Visão geral</span>
                 </a>
                 <a href="#table-section" class="nav-item">
                     <i class="fa-solid fa-boxes-stacked"></i>
-                    <span>Minhas Caixinhas</span>
+                    <span>Minhas caixinhas</span>
                 </a>
                 <a href="#charts-section" class="nav-item">
                     <i class="fa-solid fa-chart-line"></i>
-                    <span>Projeção de Rendimento</span>
+                    <span>Projeção</span>
                 </a>
 
-                <a href="#" class="nav-item" id="nav-gastos">
-                    <i class="fa-solid fa-wallet"></i>
-                    <span>Gastos Mensais</span>
-                </a>
-
-                <div class="nav-group-label">Simulações</div>
                 <a href="#" class="nav-item" id="btn-open-simulador">
                     <i class="fa-solid fa-calculator"></i>
-                    <span>Simulador de Juros</span>
+                    <span>Simulador de juros</span>
                 </a>
-                <a href="#" class="nav-item" id="btn-export-data">
+
+                <div class="nav-group-label">Orçamento</div>
+                <a href="#" class="nav-item" id="nav-gastos">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Gastos mensais</span>
+                </a>
+
+                <div class="nav-group-label">Conta</div>
+                <a href="#" class="nav-item" id="nav-dados">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Dados e backup</span>
+                </a>
+                <a href="#" class="nav-item di-hidden" id="btn-export-data">
                     <i class="fa-solid fa-file-arrow-down"></i>
                     <span>Exportar CSV</span>
                 </a>
-                <a href="#" class="nav-item" id="btn-reset-data">
+                <a href="#" class="nav-item di-hidden" id="btn-reset-data">
                     <i class="fa-solid fa-arrow-rotate-left"></i>
                     <span>Zerar / Reiniciar</span>
                 </a>
@@ -2898,38 +2953,28 @@ window.claudeReady = (async function(){
                 </div>
 
                 <div class="market-ticker-wrap">
-                    <div class="market-ticker" id="market-ticker">
-                        <div class="ticker-pill positive">
-                            <span class="t-name">CDI hoje</span>
-                            <span class="t-val" id="top-cdi-rate">13,65% a.a.</span>
-                            <span class="t-change"><i class="fa-solid fa-circle-check"></i> 100%</span>
-                        </div>
-                        <div class="ticker-pill neutral">
-                            <span class="t-name">Estimativa</span>
-                            <span class="t-val">~1,07% ao mês</span>
-                        </div>
-                        <div class="ticker-pill neutral">
-                            <span class="t-name">Liquidez</span>
-                            <span class="t-val">Diária</span>
-                        </div>
-                        <div class="ticker-pill neutral">
-                            <span class="t-name">Proteção</span>
-                            <span class="t-val">Garantia FGC</span>
-                        </div>
-                    </div>
+                    <button type="button" class="cdi-pill" id="btn-cdi" title="Atualizar a taxa CDI">
+                        <span class="t-name">CDI</span>
+                        <span class="t-val" id="top-cdi-rate">13,65% a.a.</span>
+                        <span class="cdi-month" id="top-cdi-month">≈ 1,07% ao mês</span>
+                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                    </button>
                 </div>
 
                 <div class="header-actions">
-                    <button class="btn-icon" id="btn-toggle-visibility" title="Ocultar/Exibir Valores">
-                        <i class="fa-regular fa-eye" id="eye-icon"></i>
+                    <button class="btn-icon btn-labeled" id="btn-toggle-visibility" title="Ocultar valores">
+                        <i class="fa-regular fa-eye" id="eye-icon"></i><span>Ocultar valores</span>
+                    </button>
+                    <button class="btn-icon" id="btn-open-dados" title="Dados e backup" aria-label="Dados e backup">
+                        <i class="fa-solid fa-database"></i>
                     </button>
                     <button class="btn-secondary desktop-only-btn" id="btn-open-new-caixinha">
                         <i class="fa-solid fa-folder-plus"></i>
-                        <span>Nova Caixinha</span>
+                        <span>Nova caixinha</span>
                     </button>
                     <button class="btn-primary desktop-only-btn" id="btn-open-modal">
                         <i class="fa-solid fa-plus"></i>
-                        <span>Novo Aporte</span>
+                        <span>Novo aporte</span>
                     </button>
                 </div>
             </header>
@@ -2939,14 +2984,29 @@ window.claudeReady = (async function(){
                 <!-- Welcome & Greeting -->
                 <div class="welcome-header">
                     <div>
-                        <h1 class="page-title">DREAM INVEST</h1>
-                        <p class="page-subtitle">Acompanhamento inteligente de aportes, metas e rendimento composto a 100% do CDI</p>
-                    </div>
-                    <div class="cdi-config-badge">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span>CDI: <strong>13,65% a.a.</strong></span>
+                        <h1 class="page-title" id="hero-title">Visão geral</h1>
+                        <p class="page-subtitle" id="hero-sub">Seus investimentos a 100% do CDI, aportes e metas em um só lugar.</p>
                     </div>
                 </div>
+
+                <section class="onboarding" id="onboarding" hidden>
+                    <div class="ob-head">
+                        <h2>Comece em 2 passos</h2>
+                        <p>Crie uma caixinha para cada objetivo e registre quanto já guardou nela. O rendimento é calculado sozinho, dia a dia.</p>
+                    </div>
+                    <ol class="ob-steps">
+                        <li class="ob-step ob-1">
+                            <span class="ob-num">1</span>
+                            <div><strong>Crie sua primeira caixinha</strong><span>Ex.: Reserva de emergência, com meta de R$ 20.000.</span></div>
+                            <button type="button" class="btn-primary" id="ob-new-caixinha">Criar caixinha</button>
+                        </li>
+                        <li class="ob-step ob-2">
+                            <span class="ob-num">2</span>
+                            <div><strong>Registre o primeiro aporte</strong><span>Informe o valor e a data em que o dinheiro entrou.</span></div>
+                            <button type="button" class="btn-primary" id="ob-new-aporte">Fazer aporte</button>
+                        </li>
+                    </ol>
+                </section>
 
                 <!-- KPI Metric Cards Grid -->
                 <section class="kpi-grid">
@@ -3665,11 +3725,11 @@ async function initBackend() {
 }
 
 // Taxas de Referência
-const CDI_ANNUAL_RATE = 0.1365;       // 13.65% ao ano (100% do CDI) - atualizado em 07/12/2026 (Selic 13,75%)
+let CDI_ANNUAL_RATE = 0.1365;       // 13.65% ao ano (100% do CDI) - atualizado em 07/12/2026 (Selic 13,75%)
 const POUPANCA_ANNUAL_RATE = 0.0617;   // ~6.17% ao ano (0.5% a.m. + TR)
 
-const CDI_MONTHLY_RATE = Math.pow(1 + CDI_ANNUAL_RATE, 1 / 12) - 1; // ~0.846% ao mês
-const CDI_DAILY_RATE = Math.pow(1 + CDI_ANNUAL_RATE, 1 / 252) - 1;   // Taxa por dia útil
+let CDI_MONTHLY_RATE = Math.pow(1 + CDI_ANNUAL_RATE, 1 / 12) - 1; // ~0.846% ao mês
+let CDI_DAILY_RATE = Math.pow(1 + CDI_ANNUAL_RATE, 1 / 252) - 1;   // Taxa por dia útil
 
 // Cores com tema Verde Claro / Esmeralda
 const CAIXINHA_COLORS = [
@@ -3818,7 +3878,7 @@ async function loadSavedData() {
     if (dbRef) {
         try {
             const snap = await dbRef.get();
-            caixinhas = snap.docs.filter(d => d.id !== '_gastos').map(d => Object.assign({}, d.data(), { id: d.id }));
+            caixinhas = snap.docs.filter(d => d.id[0] !== '_').map(d => Object.assign({}, d.data(), { id: d.id }));
             caixinhas.sort((x, y) => (x.createdAt || 0) - (y.createdAt || 0));
             caixinhas.forEach(c => { if (!Array.isArray(c.aportes)) c.aportes = []; });
         } catch (e) {
@@ -3918,7 +3978,7 @@ async function deleteAllCaixinhasRemote() {
     if (!needDb()) return false;
     try {
         const snap = await dbRef.get();
-        await Promise.all(snap.docs.filter(d => d.id !== '_gastos').map(d => dbRef.doc(d.id).delete()));
+        await Promise.all(snap.docs.filter(d => d.id[0] !== '_').map(d => dbRef.doc(d.id).delete()));
         return true;
     } catch (e) {
         console.error(e);
@@ -4078,7 +4138,7 @@ function initEventListeners() {
         document.getElementById('caixinha-id').value = '';
         document.getElementById('caixinha-cdi-rate').value = '100';
         document.getElementById('caixinha-date').value = new Date().toISOString().slice(0, 10);
-        document.getElementById('modal-title').textContent = 'Nova Caixinha - DREAM INVEST';
+        document.getElementById('modal-title').textContent = 'Nova caixinha';
         modalBackdrop.classList.add('active');
         document.getElementById('caixinha-name').focus();
     };
@@ -4238,7 +4298,35 @@ function initEventListeners() {
 function updateEyeIcon() {
     const btn = document.getElementById('btn-toggle-visibility');
     if (!btn) return;
-    btn.innerHTML = '<i class="fa-regular ' + (isValuesHidden ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
+    const label = isValuesHidden ? 'Mostrar valores' : 'Ocultar valores';
+    btn.innerHTML = '<i class="fa-regular ' + (isValuesHidden ? 'fa-eye-slash' : 'fa-eye') + '"></i><span>' + label + '</span>';
+    btn.title = label;
+}
+
+// Título com o resumo e guia de primeiro uso
+function updateHero(balance, yieldTotal, monthly) {
+    const t = document.getElementById('hero-title'), sub = document.getElementById('hero-sub');
+    const ob = document.getElementById('onboarding');
+    const empty = caixinhas.length === 0;
+    const hasAporte = caixinhas.some(c => (c.aportes || []).length > 0);
+    if (ob) {
+        ob.hidden = hasAporte;
+        ob.classList.toggle('step2', !empty);
+    }
+    const btnAporte = document.getElementById('btn-open-modal');
+    if (btnAporte) { btnAporte.disabled = empty; btnAporte.title = empty ? 'Crie uma caixinha primeiro' : 'Registrar um novo aporte'; }
+    if (!t || !sub) return;
+    if (!hasAporte) {
+        t.textContent = 'Visão geral';
+        sub.textContent = 'Seus investimentos a 100% do CDI, aportes e metas em um só lugar.';
+        return;
+    }
+    t.innerHTML = 'Você tem <span class="mono-val"></span> investidos';
+    t.querySelector('span').textContent = formatBRL(balance);
+    sub.innerHTML = 'Rendeu <b class="mono-val"></b> até hoje e deve render cerca de <b class="mono-val"></b> no próximo mês.';
+    const bs = sub.querySelectorAll('b');
+    bs[0].textContent = formatBRL(yieldTotal);
+    bs[1].textContent = formatBRL(monthly);
 }
 
 // Renderização Geral
@@ -4301,6 +4389,7 @@ function calculateKPIs() {
         goalRemainingEl.textContent = 'Defina metas nas caixinhas';
     }
 
+    updateHero(totalCurrentBalance, totalYield, totalMonthlyYield);
     document.getElementById('total-caixinhas-count').textContent = caixinhas.length;
     document.getElementById('caixinhas-count-badge').textContent = `${caixinhas.length} Caixinhas`;
     document.getElementById('count-all').textContent = caixinhas.length;
@@ -5752,8 +5841,8 @@ window.alert = function(m){ if (typeof showToast === 'function') showToast(Strin
 (function(){
   var nav = document.querySelector('.sidebar-nav');
   if (!nav) return;
-  function item(icon, label, fn){
-    var a = document.createElement('a'); a.href = '#'; a.className = 'nav-item';
+  function item(icon, label, fn, id){
+    var a = document.createElement('a'); a.href = '#'; a.className = 'nav-item di-hidden'; if (id) a.id = id;
     a.innerHTML = '<i class="fa-solid ' + icon + '"></i><span>' + label + '</span>';
     a.addEventListener('click', function(e){ e.preventDefault(); fn(); });
     nav.appendChild(a);
@@ -5763,14 +5852,14 @@ window.alert = function(m){ if (typeof showToast === 'function') showToast(Strin
     var db = await claude.use('db'), u = await claude.use('user'), uid = await u.id();
     return {cx: dbRef, gx: db.collection('data/users/' + uid + '/_gastos/lista')};
   }
-  function rows(snap){ var o = {}; snap.docs.forEach(function(d){ if (d.id !== '_gastos') o[d.id] = d.data(); }); return o; }
+  function rows(snap){ var o = {}; snap.docs.forEach(function(d){ if (d.id[0] !== '_') o[d.id] = d.data(); }); return o; }
   item('fa-cloud-arrow-down', 'Salvar backup', async function(){
     var r = await refs(); if (!r) { showToast('Entre na sua conta do Claude para fazer backup.'); return; }
     try {
       var out = {app: 'dream-invest', version: 2, savedAt: new Date().toISOString(), caixinhas: rows(await r.cx.get()), gastos: rows(await r.gx.get())};
       await deliverFile('dream-invest-backup-' + localDate() + '.json', JSON.stringify(out, null, 1), 'application/json', 'Backup');
     } catch (e) { console.error(e); showToast('Não foi possível ler seus dados para o backup.'); }
-  });
+  }, 'btn-backup-save');
   // Aceita o backup novo e o antigo (chaves dreaminvest:... da versão local)
   function parse(d){
     if (d && d.app === 'dream-invest') return {cx: d.caixinhas || {}, gx: d.gastos || {}};
@@ -5796,7 +5885,7 @@ window.alert = function(m){ if (typeof showToast === 'function') showToast(Strin
     try {
       showToast('Restaurando backup...');
       var oc = await r.cx.get(), og = await r.gx.get();
-      for (var d of oc.docs) if (d.id !== '_gastos') await r.cx.doc(d.id).delete();
+      for (var d of oc.docs) if (d.id[0] !== '_') await r.cx.doc(d.id).delete();
       for (var d2 of og.docs) await r.gx.doc(d2.id).delete();
       for (var id in b.cx) { var c = Object.assign({}, b.cx[id]); delete c.id; await r.cx.doc(id).set(c); }
       for (var id2 in b.gx) { var g = Object.assign({}, b.gx[id2]); delete g.id; await r.gx.doc(id2).set(g); }
@@ -5805,7 +5894,7 @@ window.alert = function(m){ if (typeof showToast === 'function') showToast(Strin
       showToast('Backup restaurado: ' + nc + ' caixinha(s) e ' + ng + ' gasto(s).', 6000);
     } catch (e) { console.error(e); showToast('Erro ao restaurar o backup. Tente de novo.', 6000); }
   });
-  item('fa-cloud-arrow-up', 'Restaurar backup', function(){ inp.click(); });
+  item('fa-cloud-arrow-up', 'Restaurar backup', function(){ inp.click(); }, 'btn-backup-restore');
 })();
 </script>
 <script id="file-out">
@@ -5826,6 +5915,108 @@ async function deliverFile(filename, data, mime, label){
   catch (e) { showToast('Não foi possível baixar nem copiar o ' + label.toLowerCase() + '.', 6000); }
 }
 function localDate(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+</script>
+<script id="ux-script">
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var pct = function(v, d){ return v.toFixed(d).replace('.', ','); };
+  function dialog(build){
+    var o = document.createElement('div'); o.className = 'di-dialog';
+    var box = document.createElement('div'); box.className = 'di-box'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    o.appendChild(box);
+    function close(){ document.removeEventListener('keydown', key); o.remove(); }
+    function key(e){ if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', key);
+    o.addEventListener('click', function(e){ if (e.target === o) close(); });
+    build(box, close);
+    document.body.appendChild(o);
+    var f = box.querySelector('input,button'); if (f) f.focus();
+  }
+
+  // CDI editável, salvo na conta
+  var cfgRef = null;
+  async function cfg(){
+    if (cfgRef) return cfgRef;
+    try {
+      if (!(await window.claudeReady)) return null;
+      var db = await claude.use('db'), u = await claude.use('user');
+      if (!db || !u) return null;
+      var uid = await u.id(); if (!uid) return null;
+      cfgRef = db.collection('data/users/' + uid + '/_cfg/geral').doc('ajustes');
+      return cfgRef;
+    } catch (e) { return null; }
+  }
+  function applyCdi(rate){
+    CDI_ANNUAL_RATE = rate;
+    CDI_MONTHLY_RATE = Math.pow(1 + rate, 1 / 12) - 1;
+    CDI_DAILY_RATE = Math.pow(1 + rate, 1 / 252) - 1;
+    $('top-cdi-rate').textContent = pct(rate * 100, 2) + '% a.a.';
+    $('top-cdi-month').textContent = '≈ ' + pct(CDI_MONTHLY_RATE * 100, 2) + '% ao mês';
+    var sim = $('sim-input-cdi');
+    if (sim && !localStorage.getItem('dream_sim_cdi')) sim.value = (rate * 100).toFixed(2);
+  }
+  window.applyCdi = applyCdi;
+  applyCdi(CDI_ANNUAL_RATE);
+  (async function(){
+    var r = await cfg(); if (!r) return;
+    try {
+      var snap = await r.get();
+      var d = snap.exists ? snap.data() : null;
+      if (d && d.cdi > 0 && Math.abs(d.cdi - CDI_ANNUAL_RATE) > 1e-9) { applyCdi(d.cdi); if (window.__appInitialized) renderAll(); }
+    } catch (e) {}
+  })();
+  $('btn-cdi').addEventListener('click', function(){
+    dialog(function(box, close){
+      box.innerHTML = '<h3>Taxa CDI</h3><p>Usada em todos os cálculos de rendimento e projeção. Atualize quando o Copom mudar a Selic.</p>' +
+        '<label for="di-cdi" style="font-size:.85rem;color:var(--text-secondary)">CDI anual (%)</label>' +
+        '<div class="di-field"><input id="di-cdi" type="number" inputmode="decimal" step="0.01" min="0.1" max="50"><span>% a.a.</span></div>' +
+        '<p class="di-hint" id="di-cdi-hint"></p>' +
+        '<div class="di-row"><button type="button" class="cancel">Cancelar</button><button type="button" class="ok">Salvar</button></div>';
+      var inp = box.querySelector('#di-cdi'), hint = box.querySelector('#di-cdi-hint');
+      inp.value = (CDI_ANNUAL_RATE * 100).toFixed(2);
+      function upd(){ var v = parseFloat(inp.value); hint.textContent = v > 0 ? 'Equivale a cerca de ' + pct((Math.pow(1 + v / 100, 1 / 12) - 1) * 100, 2) + '% ao mês.' : 'Informe uma taxa válida.'; }
+      inp.addEventListener('input', upd); upd();
+      box.querySelector('.cancel').onclick = close;
+      async function save(){
+        var v = parseFloat(inp.value);
+        if (!(v > 0 && v < 50)) { inp.focus(); return; }
+        applyCdi(v / 100); renderAll(); close();
+        var r = await cfg();
+        if (!r) { showToast('Taxa aplicada, mas não foi salva: entre na sua conta do Claude.'); return; }
+        try { await r.set({cdi: v / 100, updatedAt: Date.now()}); showToast('CDI atualizado para ' + pct(v, 2) + '% a.a.'); }
+        catch (e) { showToast('Não foi possível salvar a taxa CDI.'); }
+      }
+      box.querySelector('.ok').onclick = save;
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') save(); });
+    });
+  });
+
+  // Dados e backup
+  function openDados(e){
+    if (e) e.preventDefault();
+    dialog(function(box, close){
+      var opts = [
+        ['btn-export-data', 'fa-file-csv', 'Exportar CSV', 'Planilha com todos os aportes e rendimentos'],
+        ['btn-backup-save', 'fa-cloud-arrow-down', 'Salvar backup', 'Arquivo com caixinhas e gastos, para guardar'],
+        ['btn-backup-restore', 'fa-cloud-arrow-up', 'Restaurar backup', 'Substitui os dados atuais pelos do arquivo']
+      ];
+      box.innerHTML = '<h3>Dados e backup</h3><p>Seus dados ficam salvos na sua conta do Claude. Faça um backup de vez em quando.</p><div class="di-list">' +
+        opts.map(function(o){ return '<button type="button" class="di-opt" data-t="' + o[0] + '"><i class="fa-solid ' + o[1] + '"></i><span>' + o[2] + '<small>' + o[3] + '</small></span></button>'; }).join('') +
+        '</div><div class="di-danger"><button type="button" class="di-opt" data-t="btn-reset-data"><i class="fa-solid fa-trash-can"></i><span>Zerar caixinhas<small>Apaga todas as caixinhas e aportes. Os gastos continuam.</small></span></button></div>' +
+        '<div class="di-row"><button type="button" class="cancel">Fechar</button></div>';
+      box.querySelector('.cancel').onclick = close;
+      box.querySelectorAll('[data-t]').forEach(function(b){
+        b.onclick = function(){ var t = $(b.dataset.t); close(); if (t) t.click(); };
+      });
+    });
+  }
+  $('nav-dados').addEventListener('click', openDados);
+  $('btn-open-dados').addEventListener('click', openDados);
+
+  // Guia de primeiro uso
+  $('ob-new-caixinha').addEventListener('click', function(){ $('btn-open-new-caixinha').click(); });
+  $('ob-new-aporte').addEventListener('click', function(){ if (typeof openAddFundsModal === 'function') openAddFundsModal(); });
+})();
 </script>
 </body>
 </html>
