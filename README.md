@@ -1,0 +1,27 @@
+# Dream Invest
+
+Painel pessoal para acompanhar caixinhas de investimento a 100% do CDI e controlar gastos mensais.
+
+## Funcionalidades
+
+- **Investimentos:** caixinhas por objetivo (reserva, sonhos, projetos), aportes com data, rendimento bruto e líquido com IR regressivo e IOF, metas e progresso.
+- **Projeções:** gráfico de projeção e alocação por caixinha, com períodos de 6 meses a 5 anos.
+- **Simulador de juros:** compara o rendimento a 100% do CDI com a poupança, com extrato projetado mês a mês.
+- **Gastos mensais:** lançamentos fixos e variáveis por categoria, total do mês, média diária, projeção e comparação com o mês anterior.
+- **Exportação e backup:** exporta os aportes em CSV e salva ou restaura um backup completo em JSON.
+
+## Como usar
+
+O painel é um único arquivo, `index.html`, feito para rodar como artefato no claude.ai. Lá, os dados ficam salvos no banco privado da conta de quem abre a página, e só essa pessoa vê os próprios dados.
+
+Fora do claude.ai, a página abre normalmente no navegador, mas não salva dados entre visitas.
+
+## Premissas
+
+- Taxa CDI fixa em 13,65% a.a. (constante `CDI_ANNUAL_RATE` em `index.html`).
+- Poupança estimada em 6,17% a.a.
+- Valores são estimativas e não substituem o extrato da instituição financeira.
+
+## Tecnologias
+
+HTML, CSS e JavaScript puros, com [Chart.js](https://www.chartjs.org/) 4.4.1, [Font Awesome](https://fontawesome.com/) 6.5.1 e a fonte Inter.
