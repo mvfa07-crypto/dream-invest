@@ -2801,10 +2801,44 @@ input:focus,select:focus,textarea:focus{border-color:var(--light-green-accent)!i
 @media(max-width:600px){.gx-form{grid-template-columns:1fr}.gx-form button{grid-column:auto}.gx-month strong{min-width:120px}}
 </style>
 <script id="claude-ready">
-// Espera o runtime do artefato expor claude.use (até ~6 s)
-window.claudeReady = (async function(){
-  for (var i = 0; i < 60; i++) { if (window.claude && typeof window.claude.use === 'function') return true; await new Promise(function(r){ setTimeout(r, 100); }); }
-  return false;
+// Dentro do Claude: usa o banco da conta. Fora dele (GitHub Pages, arquivo local): guarda no navegador.
+(function(){
+  var h = location.hostname, standalone = location.protocol === 'file:' || /(^|\.)github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1';
+  window.DI_LOCAL = standalone;
+  if (standalone && !(window.claude && typeof window.claude.use === 'function')) {
+    var P = 'dreaminvest:', mem = {};
+    function rd(k){ try { var v = localStorage.getItem(P + k); return v ? JSON.parse(v) : {}; } catch (e) { return mem[k] ? JSON.parse(mem[k]) : {}; } }
+    function wr(k, o){ var s = JSON.stringify(o); try { localStorage.setItem(P + k, s); } catch (e) { mem[k] = s; } }
+    function clone(x){ return JSON.parse(JSON.stringify(x)); }
+    function snap(id, d){ return {id: id, exists: d !== undefined, data: function(){ return d === undefined ? undefined : clone(d); }}; }
+    function collection(path){
+      return {
+        get: async function(){ var o = rd(path), ids = Object.keys(o); return {empty: !ids.length, size: ids.length, docs: ids.map(function(id){ return snap(id, o[id]); })}; },
+        doc: function(id){ return {
+          get: async function(){ return snap(id, rd(path)[id]); },
+          set: async function(d){ var o = rd(path); o[id] = clone(d); wr(path, o); },
+          delete: async function(){ var o = rd(path); delete o[id]; wr(path, o); }
+        }; }
+      };
+    }
+    var downloads = {save: async function(r){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([r.data], {type: /\.csv$/.test(r.filename) ? 'text/csv;charset=utf-8' : 'application/json'}));
+      a.download = r.filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      return {status: 'saved'};
+    }};
+    window.claude = {use: async function(n){
+      if (n === 'db') return {collection: collection};
+      if (n === 'user') return {id: async function(){ return 'local'; }};
+      if (n === 'downloads') return downloads;
+      return null;
+    }};
+  }
+  window.claudeReady = (async function(){
+    for (var i = 0; i < 60; i++) { if (window.claude && typeof window.claude.use === 'function') return true; await new Promise(function(r){ setTimeout(r, 100); }); }
+    return false;
+  })();
 })();
 </script>
 <style id="ux-style">
@@ -6000,7 +6034,7 @@ function localDate(){ var d = new Date(); return d.getFullYear() + '-' + String(
         ['btn-backup-save', 'fa-cloud-arrow-down', 'Salvar backup', 'Arquivo com caixinhas e gastos, para guardar'],
         ['btn-backup-restore', 'fa-cloud-arrow-up', 'Restaurar backup', 'Substitui os dados atuais pelos do arquivo']
       ];
-      box.innerHTML = '<h3>Dados e backup</h3><p>Seus dados ficam salvos na sua conta do Claude. Faça um backup de vez em quando.</p><div class="di-list">' +
+      box.innerHTML = '<h3>Dados e backup</h3><p>' + (window.DI_LOCAL ? 'Seus dados ficam salvos só neste navegador. Faça backup para não perder e para levar a outro aparelho.' : 'Seus dados ficam salvos na sua conta do Claude. Faça um backup de vez em quando.') + '</p><div class="di-list">' +
         opts.map(function(o){ return '<button type="button" class="di-opt" data-t="' + o[0] + '"><i class="fa-solid ' + o[1] + '"></i><span>' + o[2] + '<small>' + o[3] + '</small></span></button>'; }).join('') +
         '</div><div class="di-danger"><button type="button" class="di-opt" data-t="btn-reset-data"><i class="fa-solid fa-trash-can"></i><span>Zerar caixinhas<small>Apaga todas as caixinhas e aportes. Os gastos continuam.</small></span></button></div>' +
         '<div class="di-row"><button type="button" class="cancel">Fechar</button></div>';

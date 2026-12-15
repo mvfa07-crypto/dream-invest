@@ -14,7 +14,7 @@ Painel pessoal para acompanhar caixinhas de investimento a 100% do CDI e control
 
 O painel é um único arquivo, `index.html`, feito para rodar como artefato no claude.ai. Lá, os dados ficam salvos no banco privado da conta de quem abre a página, e só essa pessoa vê os próprios dados.
 
-Fora do claude.ai, a página abre normalmente no navegador, mas não salva dados entre visitas.
+Também está publicado no GitHub Pages: **https://mvfa07-crypto.github.io/dream-invest/**. Fora do claude.ai, os dados ficam salvos apenas no navegador usado (localStorage). Use **Dados e backup** para salvar um arquivo e levar os dados para outro aparelho.
 
 ## Premissas
 
