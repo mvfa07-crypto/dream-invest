@@ -1,0 +1,13 @@
+name = "dream-invest-openfinance"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites que podem chamar esta API (separados por vírgula)
+ALLOWED_ORIGINS = "https://mvfa07-crypto.github.io,http://localhost:8000"
+
+# As chaves NÃO ficam aqui. Defina com:
+#   npx wrangler secret put PLUGGY_CLIENT_ID
+#   npx wrangler secret put PLUGGY_CLIENT_SECRET
+#   npx wrangler secret put PLUGGY_ITEM_IDS
+#   npx wrangler secret put APP_TOKEN

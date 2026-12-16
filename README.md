@@ -8,6 +8,7 @@ Painel pessoal para acompanhar caixinhas de investimento a 100% do CDI e control
 - **Projeções:** gráfico de projeção e alocação por caixinha, com períodos de 6 meses a 5 anos.
 - **Simulador de juros:** compara o rendimento a 100% do CDI com a poupança, com extrato projetado mês a mês.
 - **Gastos mensais:** lançamentos fixos e variáveis por categoria, total do mês, média diária, projeção e comparação com o mês anterior.
+- **Bancos (Open Finance):** saldos, faturas, investimentos e transações do Inter e do Nubank via Pluggy, com importação dos gastos do mês. Veja [OPEN-FINANCE.md](OPEN-FINANCE.md).
 - **Exportação e backup:** exporta os aportes em CSV e salva ou restaura um backup completo em JSON.
 
 ## Como usar
@@ -24,4 +25,4 @@ Também está publicado no GitHub Pages: **https://mvfa07-crypto.github.io/dream
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puros, com [Chart.js](https://www.chartjs.org/) 4.4.1, [Font Awesome](https://fontawesome.com/) 6.5.1 e a fonte Inter.
+HTML, CSS e JavaScript puros (mais um Cloudflare Worker opcional em `openfinance-worker/` para o Open Finance), com [Chart.js](https://www.chartjs.org/) 4.4.1, [Font Awesome](https://fontawesome.com/) 6.5.1 e a fonte Inter.
