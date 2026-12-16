@@ -48,6 +48,26 @@ O último comando mostra o endereço do servidor, algo como `https://dream-inves
 
 Se você abrir o painel por outro endereço além do GitHub Pages, inclua-o em `ALLOWED_ORIGINS` no `wrangler.toml` e rode `npx wrangler deploy` de novo.
 
+### Alternativa: rodar só no seu computador
+
+Não precisa de conta no Cloudflare nem publicar nada. Crie o arquivo `openfinance-worker/.dev.vars` (ele não vai para o Git) com:
+
+```
+PLUGGY_CLIENT_ID=seu-client-id
+PLUGGY_CLIENT_SECRET=seu-client-secret
+PLUGGY_ITEM_IDS=id-do-nubank:Nubank,id-do-inter:Inter
+APP_TOKEN=uma-senha-qualquer
+```
+
+Depois, em dois terminais:
+
+```bash
+cd dream-invest/openfinance-worker && npx wrangler dev     # servidor em http://localhost:8787
+cd dream-invest && python3 -m http.server 8000             # painel em http://localhost:8000
+```
+
+Abra `http://localhost:8000`, e na configuração use `http://localhost:8787` como endereço. Só funciona enquanto os dois comandos estiverem rodando.
+
 ## 4. Ligar no painel
 
 1. Abra [mvfa07-crypto.github.io/dream-invest](https://mvfa07-crypto.github.io/dream-invest/).
